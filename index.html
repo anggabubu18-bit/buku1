@@ -1,1 +1,893 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plagiarisme | Ali Badru Angga Supriyatna</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #c5a66b;
+  --dark: #171916;
+  --cream: #f7f5ef;
+  --paper: #fffefa;
+  --muted: #77776f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--cream);
+  color: #33352f;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.85;
+  scroll-behavior: smooth;
+}
+
+h1,h2,h3,h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+  background: rgba(23,25,22,.97);
+  border-bottom: 1px solid rgba(197,166,107,.3);
+}
+
+.navbar-brand {
+  color: var(--gold)!important;
+  font-family: 'Playfair Display',serif;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  color: #eee!important;
+  font-size: .85rem;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #171916;
+  border: none;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  background: #dfc28a;
+  color: #171916;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+  linear-gradient(90deg,rgba(15,18,15,.97),rgba(15,18,15,.78)),
+  radial-gradient(circle at 80% 30%,#5b4a2d,#171916 70%);
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: "P";
+  position: absolute;
+  right: 7%;
+  top: 5%;
+  font-family: 'Playfair Display',serif;
+  font-size: 440px;
+  color: rgba(197,166,107,.055);
+  line-height: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem,8vw,6.5rem);
+  line-height: 1.05;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  max-width: 600px;
+  color: #d0cec5;
+  font-size: 1.1rem;
+}
+
+.gold-line {
+  width: 65px;
+  height: 3px;
+  background: var(--gold);
+  margin: 25px 0;
+}
+
+.author {
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.main-wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 20px;
+}
+
+.toc {
+  position: sticky;
+  top: 90px;
+  background: #fffefa;
+  border: 1px solid #e9e5da;
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.toc h5 {
+  font-family: 'Playfair Display',serif;
+  color: #24271f;
+  margin-bottom: 20px;
+}
+
+.toc a {
+  display: block;
+  color: #77776f;
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 1px solid #eeeae0;
+  font-size: .87rem;
+  transition: .2s;
+}
+
+.toc a:hover {
+  color: #a17b37;
+  padding-left: 5px;
+}
+
+.book-content {
+  background: var(--paper);
+  padding: clamp(25px,5vw,65px);
+  border: 1px solid #ebe7dc;
+  box-shadow: 0 10px 40px rgba(40,35,20,.04);
+}
+
+.chapter {
+  padding-bottom: 55px;
+  margin-bottom: 55px;
+  border-bottom: 1px solid #e8e2d5;
+  scroll-margin-top: 90px;
+}
+
+.chapter:last-child {
+  border-bottom: none;
+}
+
+.chapter-number {
+  color: var(--gold);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.chapter h2 {
+  color: #25271f;
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.2;
+  margin: 12px 0 25px;
+}
+
+.chapter h3 {
+  font-size: 1.35rem;
+  color: #96733c;
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+
+.chapter p {
+  text-align: justify;
+  margin-bottom: 18px;
+  color: #55564f;
+}
+
+.chapter ul, .chapter ol {
+  color: #55564f;
+  padding-left: 24px;
+}
+
+.chapter li {
+  margin-bottom: 9px;
+}
+
+.chapter-intro {
+  font-size: 1.08rem;
+  color: #77776f;
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin: 25px 0 35px;
+}
+
+.quote-box {
+  background: #f4f0e6;
+  border-left: 4px solid var(--gold);
+  padding: 28px;
+  margin: 35px 0;
+  font-family: 'Playfair Display',serif;
+  font-size: 1.2rem;
+  color: #464335;
+}
+
+.info-box {
+  background: #f8f6f0;
+  border: 1px solid #e9e3d5;
+  padding: 24px;
+  margin: 25px 0;
+  border-radius: 4px;
+}
+
+.info-box strong {
+  color: #98783f;
+}
+
+.chapter-label {
+  display: inline-block;
+  color: #98783f;
+  border: 1px solid #d7c49d;
+  padding: 5px 12px;
+  font-size: .75rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.footer {
+  background: var(--dark);
+  color: #c6c5bc;
+  padding: 45px 20px 25px;
+  text-align: center;
+  border-top: 3px solid var(--gold);
+}
+
+.footer-name {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold);
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+}
+
+.footer small {
+  color: #96958c;
+}
+
+.back-top {
+  position: fixed;
+  bottom: 25px;
+  right: 22px;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  z-index: 100;
+  display: none;
+}
+
+.reading-mode {
+  background: #eae4d7;
+}
+
+.reading-mode .book-content {
+  background: #f4eddd;
+}
+
+@media(max-width:991px) {
+  .toc { position: relative; top: 0; }
+  .hero { min-height: 490px; }
+}
+
+@media print {
+  .navbar, .toc, .no-print, .back-top { display:none!important; }
+  body { background:white; }
+  .main-wrap { padding:0; }
+  .book-content { border:none; box-shadow:none; }
+  .chapter { page-break-before: always; }
+  .hero { min-height:400px; print-color-adjust:exact; }
+  .footer { print-color-adjust:exact; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top no-print">
+<div class="container">
+<a class="navbar-brand" href="#">P L A G I A R I S M E</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#kata-pengantar">Pengantar</a></li>
+<li class="nav-item"><a class="nav-link" href="#bab1">Bab I</a></li>
+<li class="nav-item"><a class="nav-link" href="#bab2">Bab II</a></li>
+<li class="nav-item"><a class="nav-link" href="#bab3">Bab III</a></li>
+<li class="nav-item"><a class="nav-link" href="#bab4">Bab IV</a></li>
+<li class="nav-item"><a class="nav-link" href="#bab5">Bab V</a></li>
+<li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+<button class="btn btn-gold btn-sm px-3" onclick="window.print()">
+Cetak / PDF
+</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- COVER -->
+<header class="hero">
+<div class="container hero-content">
+<div class="eyebrow">ACADEMIC BOOK • DIGITAL EDITION</div>
+
+<h1 class="mt-4">PLAGIARISME</h1>
+
+<div class="gold-line"></div>
+
+<p class="hero-subtitle">
+Antara Kejujuran Akademik, Etika Digital,
+dan Hak Kekayaan Intelektual
+</p>
+
+<div class="mt-5">
+<div class="small text-uppercase text-secondary mb-2">
+Disusun oleh
+</div>
+<h4 class="author">Ali Badru Angga Supriyatna</h4>
+<p class="text-light small">
+Program Studi Bisnis Digital<br>
+ITB Vinus Bogor
+</p>
+</div>
+
+<div class="mt-4 eyebrow">BOGOR • 2026</div>
+</div>
+</header>
+
+<!-- CONTENT -->
+<main class="main-wrap">
+<div class="row g-4">
+
+<!-- TABLE OF CONTENTS -->
+<aside class="col-lg-3 no-print">
+<div class="toc">
+<h5>Daftar Isi</h5>
+<a href="#kata-pengantar">Kata Pengantar</a>
+<a href="#bab1">01. Mengenal Plagiarisme</a>
+<a href="#bab2">02. Bentuk dan Dampak</a>
+<a href="#bab3">03. Plagiarisme di Era Digital dan AI</a>
+<a href="#bab4">04. Hak Cipta dan Sitasi</a>
+<a href="#bab5">05. Integritas Akademik</a>
+<a href="#penutup">Penutup</a>
+<a href="#daftar-pustaka">Daftar Pustaka</a>
+
+<hr>
+
+<button class="btn btn-outline-dark btn-sm w-100 mb-2"
+onclick="document.body.classList.toggle('reading-mode')">
+Mode Baca
+</button>
+
+<button class="btn btn-gold btn-sm w-100"
+onclick="window.print()">
+Simpan sebagai PDF
+</button>
+</div>
+</aside>
+
+<!-- BOOK BODY -->
+<div class="col-lg-9">
+<article class="book-content">
+
+<!-- KATA PENGANTAR -->
+<section class="chapter" id="kata-pengantar">
+<span class="chapter-label">BAGIAN AWAL</span>
+<div class="chapter-number">PREFACE</div>
+<h2>Kata Pengantar</h2>
+
+<p>Puji syukur ke hadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya sehingga buku yang berjudul <em>Plagiarisme: Antara Kejujuran Akademik, Etika Digital, dan Hak Kekayaan Intelektual</em> ini dapat disusun.</p>
+
+<p>Perkembangan teknologi informasi telah memberikan kemudahan bagi manusia dalam memperoleh, mengolah, dan menyebarkan informasi. Internet menjadi sumber pengetahuan yang sangat luas, sementara kehadiran kecerdasan buatan (Artificial Intelligence/AI) semakin mempermudah proses pencarian informasi dan pembuatan karya tulis. Namun, kemudahan tersebut juga menghadirkan tantangan baru, salah satunya adalah meningkatnya risiko plagiarisme.</p>
+
+<p>Plagiarisme bukan hanya persoalan menyalin tulisan orang lain, tetapi juga berkaitan dengan kejujuran, tanggung jawab, etika, serta penghargaan terhadap hak intelektual seseorang. Dalam dunia pendidikan, tindakan plagiarisme dapat merusak integritas akademik dan mengurangi nilai keaslian suatu karya ilmiah.</p>
+
+<p>Buku ini disusun untuk memberikan pemahaman mengenai pengertian plagiarisme, bentuk-bentuknya, dampaknya, serta berbagai cara untuk menghindarinya. Selain itu, pembahasan juga mencakup penggunaan teknologi digital dan kecerdasan buatan secara bertanggung jawab.</p>
+
+<p>Penulis berharap buku ini dapat menjadi bahan pembelajaran bagi mahasiswa, pelajar, pendidik, dan masyarakat umum agar semakin memahami pentingnya kejujuran intelektual dalam kehidupan akademik maupun profesional.</p>
+
+<p>Penulis menyadari bahwa buku ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat diharapkan untuk penyempurnaan karya ini.</p>
+
+<div class="mt-5 text-end">
+<p>Bogor, Desember 2026</p>
+<h5 class="author">Ali Badru Angga Supriyatna</h5>
+</div>
+</section>
+
+<!-- BAB I -->
+<section class="chapter" id="bab1">
+<div class="chapter-number">CHAPTER 01</div>
+<h2>Mengenal Plagiarisme</h2>
+
+<p class="chapter-intro">Memahami pengertian, perkembangan, faktor penyebab, dan pentingnya kesadaran terhadap plagiarisme dalam dunia pendidikan.</p>
+
+<h3>1.1 Pengertian Plagiarisme</h3>
+<p>Plagiarisme merupakan tindakan mengambil, menggunakan, atau menyajikan ide, gagasan, tulisan, data, maupun karya orang lain sebagai hasil pemikiran sendiri tanpa memberikan pengakuan atau sumber yang semestinya.</p>
+
+<p>Dalam dunia akademik, plagiarisme menjadi salah satu bentuk pelanggaran terhadap etika dan integritas ilmiah. Setiap karya ilmiah seharusnya dibangun berdasarkan pemikiran yang dapat dipertanggungjawabkan, baik melalui penelitian mandiri maupun pengembangan gagasan dari sumber-sumber yang telah tersedia.</p>
+
+<p>Plagiarisme tidak selalu dilakukan dengan menyalin seluruh tulisan seseorang. Mengambil sebagian kalimat, mengubah susunan kata tanpa mencantumkan sumber, atau menggunakan gagasan orang lain tanpa pengakuan juga dapat termasuk tindakan plagiarisme.</p>
+
+<p>Oleh karena itu, pemahaman mengenai plagiarisme sangat penting, terutama bagi mahasiswa yang sering berhadapan dengan tugas makalah, artikel ilmiah, laporan penelitian, dan berbagai bentuk karya akademik lainnya.</p>
+
+<h3>1.2 Sejarah dan Perkembangan Plagiarisme</h3>
+<p>Praktik pengambilan gagasan atau karya orang lain telah menjadi persoalan sejak lama. Seiring berkembangnya tradisi penulisan, penelitian, dan penerbitan, kebutuhan untuk memberikan pengakuan terhadap pencipta suatu karya semakin penting.</p>
+
+<p>Pada masa perkembangan teknologi cetak, penyebaran tulisan menjadi semakin luas. Kemudian, hadirnya komputer dan internet mengubah cara manusia memperoleh informasi. Berbagai artikel, jurnal, buku, dan dokumen dapat ditemukan dengan cepat melalui mesin pencari.</p>
+
+<p>Perkembangan tersebut memberikan manfaat besar bagi pendidikan, tetapi juga meningkatkan kemungkinan seseorang melakukan plagiarisme karena proses menyalin informasi menjadi lebih mudah.</p>
+
+<p>Saat ini, teknologi kecerdasan buatan turut membawa perubahan dalam dunia penulisan. AI dapat membantu menyusun kalimat, merangkum informasi, dan menghasilkan teks. Akan tetapi, pengguna tetap harus memastikan keakuratan informasi, keaslian karya, serta mencantumkan sumber yang relevan.</p>
+
+<h3>1.3 Faktor Penyebab Plagiarisme</h3>
+<p>Terdapat beberapa faktor yang dapat mendorong seseorang melakukan plagiarisme, antara lain:</p>
+
+<ol>
+<li><strong>Kurangnya pemahaman mengenai sitasi.</strong> Sebagian mahasiswa belum memahami cara mengutip, melakukan parafrase, dan menuliskan daftar pustaka dengan benar.</li>
+<li><strong>Tekanan akademik.</strong> Tuntutan menyelesaikan tugas dalam waktu singkat dapat mendorong seseorang mengambil jalan pintas dengan menggunakan karya orang lain.</li>
+<li><strong>Kemudahan akses internet.</strong> Informasi yang tersedia secara bebas di internet sering kali membuat seseorang menganggap bahwa seluruh informasi dapat digunakan tanpa mencantumkan sumber.</li>
+<li><strong>Kurangnya kesadaran etika.</strong> Sebagian individu belum memahami bahwa setiap karya intelektual memiliki nilai dan harus dihargai.</li>
+<li><strong>Ketergantungan terhadap teknologi AI.</strong> Penggunaan AI tanpa proses pemeriksaan, pengembangan gagasan, dan pemahaman terhadap materi dapat menyebabkan seseorang menghasilkan karya yang tidak mencerminkan pemikiran serta kontribusinya sendiri.</li>
+</ol>
+
+<h3>1.4 Plagiarisme dalam Dunia Pendidikan</h3>
+<p>Dunia pendidikan merupakan salah satu lingkungan yang sangat menekankan pentingnya kejujuran intelektual. Mahasiswa tidak hanya dituntut memperoleh nilai akademik, tetapi juga diharapkan mampu membangun kemampuan berpikir kritis, analitis, dan kreatif.</p>
+
+<p>Tugas akademik pada dasarnya merupakan sarana untuk mengembangkan kemampuan tersebut. Apabila mahasiswa hanya menyalin karya orang lain, tujuan pembelajaran tidak dapat tercapai secara optimal.</p>
+
+<p>Plagiarisme juga dapat mengurangi kepercayaan dosen terhadap mahasiswa serta memengaruhi kualitas lingkungan akademik secara keseluruhan.</p>
+
+<h3>1.5 Pentingnya Memahami Plagiarisme</h3>
+<p>Memahami plagiarisme bukan sekadar mengetahui tindakan yang dilarang dalam pendidikan. Lebih dari itu, pemahaman tersebut merupakan bagian dari pembentukan karakter.</p>
+
+<p>Seseorang yang mampu menghargai karya orang lain akan memiliki kesadaran bahwa pengetahuan berkembang melalui proses belajar, penelitian, diskusi, dan pertukaran gagasan.</p>
+
+<p>Dengan demikian, menghindari plagiarisme merupakan bentuk penghormatan terhadap ilmu pengetahuan sekaligus tanggung jawab moral sebagai individu yang terlibat dalam kegiatan akademik.</p>
+</section>
+
+<!-- BAB II -->
+<section class="chapter" id="bab2">
+<div class="chapter-number">CHAPTER 02</div>
+<h2>Bentuk, Jenis, dan Dampak Plagiarisme</h2>
+
+<p class="chapter-intro">Mengenali berbagai bentuk plagiarisme serta memahami konsekuensi yang dapat ditimbulkannya bagi individu dan lingkungan pendidikan.</p>
+
+<h3>2.1 Plagiarisme Langsung</h3>
+<p>Plagiarisme langsung merupakan tindakan mengambil tulisan atau kalimat milik orang lain secara sama persis tanpa menggunakan tanda kutip maupun mencantumkan sumber aslinya.</p>
+
+<p>Contohnya, seseorang mengambil beberapa paragraf dari sebuah artikel ilmiah dan memasukkannya ke dalam makalah pribadi tanpa menyebutkan nama penulis atau sumber publikasi.</p>
+
+<p>Tindakan tersebut menunjukkan bahwa seseorang menggunakan hasil pemikiran orang lain seolah-olah merupakan hasil karya sendiri.</p>
+
+<h3>2.2 Plagiarisme Tidak Langsung</h3>
+<p>Plagiarisme tidak langsung terjadi ketika seseorang menggunakan gagasan atau pemikiran orang lain dengan mengubah susunan kalimat, tetapi tidak memberikan pengakuan terhadap sumber aslinya.</p>
+
+<p>Mengganti beberapa kata menggunakan sinonim tidak otomatis menjadikan suatu tulisan sebagai karya orisinal.</p>
+
+<p>Parafrase yang benar harus dilakukan dengan memahami gagasan sumber, menuliskannya kembali menggunakan struktur dan bahasa sendiri, serta tetap mencantumkan sitasi.</p>
+
+<h3>2.3 Self-Plagiarism</h3>
+<p>Self-plagiarism atau plagiarisme terhadap karya sendiri merupakan penggunaan kembali karya yang sebelumnya telah dipublikasikan atau diserahkan tanpa memberikan keterangan yang sesuai.</p>
+
+<p>Sebagai contoh, seseorang menggunakan kembali sebagian besar isi makalah yang pernah dikumpulkan dalam mata kuliah sebelumnya untuk memenuhi tugas baru tanpa memperoleh izin atau memberikan pengungkapan yang diperlukan.</p>
+
+<p>Meskipun karya tersebut dibuat sendiri, penggunaan ulang tanpa transparansi tetap dapat menjadi persoalan etika akademik.</p>
+
+<h3>2.4 Plagiarisme Mosaik</h3>
+<p>Plagiarisme mosaik merupakan tindakan menggabungkan sejumlah potongan kalimat, frasa, atau gagasan dari berbagai sumber menjadi sebuah tulisan tanpa memberikan pengakuan yang memadai.</p>
+
+<p>Plagiarisme ini terkadang sulit dikenali karena hasil akhirnya terlihat seperti tulisan baru. Namun, apabila sebagian besar susunan dan gagasannya berasal dari sumber lain tanpa sitasi yang tepat, tulisan tersebut tetap bermasalah.</p>
+
+<h3>2.5 Plagiarisme yang Tidak Disengaja</h3>
+<p>Plagiarisme tidak selalu dilakukan dengan niat untuk mengambil karya orang lain. Dalam beberapa keadaan, seseorang dapat melakukan plagiarisme karena kurang memahami teknik penulisan akademik.</p>
+
+<p>Kesalahan dalam mencatat sumber, tidak mengetahui aturan kutipan, atau melakukan parafrase yang terlalu dekat dengan teks asli dapat menyebabkan terjadinya plagiarisme yang tidak disengaja.</p>
+
+<p>Walaupun tidak dilakukan dengan niat buruk, kesalahan tersebut tetap perlu diperbaiki melalui peningkatan pemahaman mengenai etika penulisan ilmiah.</p>
+
+<h3>2.6 Dampak Plagiarisme bagi Individu</h3>
+<p>Plagiarisme dapat memberikan berbagai dampak negatif bagi individu, antara lain:</p>
+
+<ol>
+<li>Menurunkan kredibilitas dan reputasi akademik.</li>
+<li>Menghambat kemampuan berpikir kritis dan kreatif.</li>
+<li>Mengurangi kepercayaan dari dosen maupun rekan kerja.</li>
+<li>Menimbulkan sanksi akademik sesuai peraturan institusi.</li>
+<li>Menghambat perkembangan kemampuan menulis dan melakukan penelitian.</li>
+</ol>
+
+<h3>2.7 Dampak Plagiarisme bagi Dunia Pendidikan</h3>
+<p>Dalam skala yang lebih luas, plagiarisme dapat merusak kualitas pendidikan dan budaya penelitian.</p>
+
+<p>Jika tindakan tersebut dianggap sebagai sesuatu yang biasa, lingkungan akademik berpotensi kehilangan nilai kejujuran dan objektivitas. Karya ilmiah tidak lagi menjadi representasi kemampuan seseorang dalam memahami dan mengembangkan ilmu pengetahuan.</p>
+
+<p>Oleh sebab itu, pencegahan plagiarisme merupakan tanggung jawab bersama antara mahasiswa, dosen, lembaga pendidikan, dan seluruh pihak yang terlibat dalam kegiatan akademik.</p>
+</section>
+
+<!-- BAB III -->
+<section class="chapter" id="bab3">
+<div class="chapter-number">CHAPTER 03</div>
+<h2>Plagiarisme di Era Digital dan Kecerdasan Buatan</h2>
+
+<p class="chapter-intro">Menelaah hubungan antara perkembangan internet, kecerdasan buatan, literasi digital, dan tantangan kejujuran akademik masa kini.</p>
+
+<h3>3.1 Perkembangan Teknologi Informasi</h3>
+<p>Era digital telah mengubah cara manusia memperoleh dan menggunakan informasi. Berbagai sumber pengetahuan kini dapat diakses melalui internet, mulai dari jurnal ilmiah, buku elektronik, artikel, video pembelajaran, hingga dokumen penelitian.</p>
+
+<p>Kemudahan tersebut memungkinkan mahasiswa memperoleh referensi dengan lebih cepat dibandingkan sebelumnya.</p>
+
+<p>Namun, kemudahan akses informasi juga menghadirkan tantangan berupa meningkatnya risiko penyalahgunaan informasi. Seseorang dapat mengambil tulisan dari internet dan menggunakannya tanpa mencantumkan sumber.</p>
+
+<p>Dalam kondisi ini, literasi digital menjadi kemampuan penting agar seseorang tidak hanya mampu mengakses informasi, tetapi juga dapat mengevaluasi, mengolah, dan menggunakannya secara bertanggung jawab.</p>
+
+<h3>3.2 Hubungan Plagiarisme dengan Internet</h3>
+<p>Internet menyediakan ruang yang sangat luas untuk pertukaran informasi. Akan tetapi, tidak semua informasi yang tersedia dapat digunakan secara bebas tanpa memperhatikan hak dan etika penggunaannya.</p>
+
+<p>Setiap pengguna internet harus memahami perbedaan antara mengakses informasi dan mengakui informasi tersebut sebagai hasil karya pribadi.</p>
+
+<p>Sebagai contoh, seorang mahasiswa dapat menggunakan artikel dari situs pendidikan sebagai referensi tugas. Namun, apabila isi artikel tersebut disalin tanpa memberikan pengakuan terhadap penulis aslinya, tindakan tersebut dapat dikategorikan sebagai plagiarisme.</p>
+
+<p>Oleh karena itu, penggunaan internet harus disertai kemampuan mengevaluasi sumber dan menerapkan teknik sitasi yang benar.</p>
+
+<h3>3.3 Kecerdasan Buatan dalam Dunia Akademik</h3>
+<p>Artificial Intelligence (AI) atau kecerdasan buatan merupakan teknologi yang memungkinkan sistem komputer melakukan berbagai tugas yang biasanya membutuhkan kemampuan kognitif manusia.</p>
+
+<p>Dalam dunia pendidikan, AI dapat digunakan untuk membantu:</p>
+<ol>
+<li>Menjelaskan konsep dan materi pembelajaran.</li>
+<li>Mencari ide awal untuk penulisan.</li>
+<li>Membantu menyusun kerangka tulisan.</li>
+<li>Memeriksa tata bahasa.</li>
+<li>Merangkum materi pembelajaran.</li>
+<li>Membantu memahami istilah akademik.</li>
+</ol>
+
+<p>Kehadiran AI dapat meningkatkan efisiensi pembelajaran apabila digunakan secara tepat. Namun, teknologi tersebut tidak seharusnya menggantikan seluruh proses berpikir dan tanggung jawab akademik mahasiswa.</p>
+
+<h3>3.4 Risiko Plagiarisme dalam Penggunaan AI</h3>
+<p>Penggunaan AI memiliki sejumlah risiko apabila tidak disertai pemahaman dan pengawasan yang baik.</p>
+
+<p>Pertama, mahasiswa dapat langsung menggunakan hasil tulisan AI tanpa melakukan pemeriksaan maupun pengembangan gagasan.</p>
+
+<p>Kedua, AI dapat menghasilkan informasi yang keliru atau referensi yang tidak benar. Oleh karena itu, setiap informasi dan sumber yang diberikan oleh AI harus diperiksa kembali.</p>
+
+<p>Ketiga, penggunaan AI tanpa mengikuti kebijakan akademik institusi dapat menimbulkan persoalan integritas.</p>
+
+<p>Keempat, mahasiswa dapat kehilangan kesempatan untuk mengembangkan kemampuan berpikir kritis apabila terlalu bergantung pada teknologi.</p>
+
+<p>Perlu dipahami bahwa penggunaan AI tidak otomatis merupakan plagiarisme. Penilaiannya bergantung pada cara penggunaan, pengakuan kontribusi, kebijakan institusi, serta ketentuan akademik yang berlaku.</p>
+
+<h3>3.5 Etika Menggunakan AI</h3>
+<p>Penggunaan kecerdasan buatan harus didasarkan pada prinsip tanggung jawab, transparansi, dan kejujuran.</p>
+
+<ul>
+<li>Menggunakan AI sebagai alat bantu pembelajaran.</li>
+<li>Tidak mengakui hasil AI sebagai pengalaman atau penelitian pribadi yang sebenarnya tidak dilakukan.</li>
+<li>Memeriksa kembali fakta dan informasi yang dihasilkan.</li>
+<li>Memastikan referensi benar-benar tersedia dan relevan.</li>
+<li>Mengikuti kebijakan dosen dan institusi mengenai penggunaan AI.</li>
+<li>Tetap mengembangkan pemikiran serta analisis pribadi.</li>
+</ul>
+
+<h3>3.6 Literasi Digital sebagai Benteng Pencegahan</h3>
+<p>Literasi digital merupakan kemampuan untuk menggunakan teknologi digital secara bijak, kritis, aman, dan bertanggung jawab.</p>
+
+<p>Dalam konteks pencegahan plagiarisme, literasi digital membantu seseorang memahami cara mengakses informasi, memeriksa kredibilitas sumber, menghargai hak cipta, serta membedakan antara karya asli dan informasi yang berasal dari pihak lain.</p>
+
+<p>Dengan literasi digital yang baik, mahasiswa dapat memanfaatkan teknologi sebagai sarana pengembangan ilmu pengetahuan tanpa mengabaikan nilai kejujuran akademik.</p>
+</section>
+
+<!-- BAB IV -->
+<section class="chapter" id="bab4">
+<div class="chapter-number">CHAPTER 04</div>
+<h2>Hak Cipta, Sitasi, dan Cara Menghindari Plagiarisme</h2>
+
+<p class="chapter-intro">Memahami perlindungan karya intelektual serta teknik penulisan akademik yang benar untuk menjaga keaslian sebuah karya.</p>
+
+<h3>4.1 Pengertian Hak Cipta</h3>
+<p>Hak cipta merupakan hak eksklusif yang dimiliki pencipta atas karya yang dihasilkan dalam bidang ilmu pengetahuan, seni, dan sastra sesuai ketentuan hukum.</p>
+
+<p>Di Indonesia, perlindungan hak cipta diatur dalam Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+
+<p>Hak cipta memberikan perlindungan terhadap karya intelektual sekaligus menjadi bentuk penghargaan terhadap kreativitas dan kontribusi pencipta.</p>
+
+<p>Karya yang dapat dilindungi antara lain buku, artikel, tulisan ilmiah, musik, fotografi, karya seni, dan berbagai bentuk ekspresi lainnya sesuai ketentuan peraturan perundang-undangan.</p>
+
+<h3>4.2 Perbedaan Plagiarisme dan Pelanggaran Hak Cipta</h3>
+<p>Plagiarisme dan pelanggaran hak cipta merupakan dua hal yang saling berkaitan, tetapi tidak selalu memiliki pengertian yang sama.</p>
+
+<p>Plagiarisme berkaitan dengan etika dan pengakuan terhadap sumber pemikiran atau karya orang lain. Sementara itu, pelanggaran hak cipta berkaitan dengan penggunaan hak eksklusif pencipta tanpa dasar yang dibenarkan oleh hukum.</p>
+
+<p>Sebagai contoh, seseorang dapat melakukan plagiarisme dengan mengambil gagasan orang lain tanpa memberikan sitasi, meskipun penggunaan tersebut belum tentu merupakan pelanggaran hak cipta.</p>
+
+<p>Sebaliknya, seseorang dapat mencantumkan nama pencipta sebuah karya tetapi tetap melanggar hak cipta apabila menggunakan karya tersebut tanpa izin ketika izin memang diwajibkan.</p>
+
+<p>Dengan demikian, mencantumkan sumber tidak selalu berarti seseorang telah memperoleh hak untuk menggunakan suatu karya.</p>
+
+<h3>4.3 Pengertian Sitasi</h3>
+<p>Sitasi merupakan proses mencantumkan sumber informasi yang digunakan dalam sebuah tulisan atau karya ilmiah.</p>
+
+<p>Tujuan sitasi adalah memberikan pengakuan kepada penulis asli, membantu pembaca menemukan sumber informasi, serta memperkuat dasar argumentasi dalam sebuah tulisan.</p>
+
+<p>Sitasi menjadi bagian penting dalam kegiatan akademik karena menunjukkan bahwa suatu tulisan memiliki landasan informasi yang jelas dan dapat ditelusuri.</p>
+
+<h3>4.4 Teknik Mengutip yang Benar</h3>
+
+<div class="info-box">
+<strong>A. Kutipan langsung</strong>
+<p class="mt-2 mb-0">Kutipan langsung merupakan pengambilan kalimat dari sumber asli tanpa mengubah susunan kata.</p>
+<p class="mt-2 mb-0"><em>Contoh ilustratif:</em> "Literasi digital merupakan kemampuan untuk memahami dan menggunakan informasi melalui teknologi digital."</p>
+<p class="mt-2 mb-0">Kutipan tersebut harus dilengkapi dengan identitas penulis, tahun, dan halaman apabila diwajibkan oleh gaya sitasi yang digunakan.</p>
+</div>
+
+<div class="info-box">
+<strong>B. Kutipan tidak langsung atau parafrase</strong>
+<p class="mt-2 mb-0">Parafrase merupakan penyampaian kembali gagasan dari sumber tertentu menggunakan susunan kalimat sendiri tanpa mengubah makna aslinya.</p>
+<p class="mt-2 mb-0"><em>Contoh ilustratif:</em> Informasi digital perlu dipahami dan dimanfaatkan secara kritis agar pengguna mampu menggunakan teknologi dengan bertanggung jawab (Nama Penulis, Tahun).</p>
+<p class="mt-2 mb-0">Meskipun menggunakan kalimat sendiri, sumber gagasan tetap harus dicantumkan.</p>
+</div>
+
+<h3>4.5 Cara Menghindari Plagiarisme</h3>
+<p>Berikut beberapa langkah yang dapat dilakukan untuk menghindari plagiarisme:</p>
+
+<ol>
+<li>Membaca dan memahami sumber sebelum menulis.</li>
+<li>Menggunakan kalimat sendiri ketika melakukan parafrase.</li>
+<li>Mencantumkan sitasi pada setiap gagasan yang berasal dari sumber lain.</li>
+<li>Menyusun daftar pustaka secara sistematis.</li>
+<li>Menggunakan sumber informasi yang kredibel.</li>
+<li>Memeriksa kembali tulisan sebelum dikumpulkan.</li>
+<li>Memahami ketentuan akademik yang berlaku di institusi pendidikan.</li>
+</ol>
+
+<h3>4.6 Mengenal Gaya Penulisan Sitasi</h3>
+<p>Dalam penulisan akademik terdapat beberapa gaya sitasi yang digunakan secara luas, antara lain:</p>
+
+<ul>
+<li><strong>APA Style:</strong> banyak digunakan dalam bidang ilmu sosial, pendidikan, dan bisnis.</li>
+<li><strong>MLA Style:</strong> sering digunakan dalam bidang bahasa, sastra, dan humaniora.</li>
+<li><strong>Chicago Style:</strong> digunakan dalam berbagai bidang penelitian dan penulisan akademik.</li>
+<li><strong>IEEE Style:</strong> banyak digunakan dalam bidang teknik dan teknologi.</li>
+</ul>
+
+<p>Penggunaan gaya sitasi harus disesuaikan dengan ketentuan dosen, jurnal, atau institusi pendidikan.</p>
+
+<h3>4.7 Pentingnya Daftar Pustaka</h3>
+<p>Daftar pustaka merupakan bagian tulisan yang memuat identitas seluruh sumber yang dirujuk dalam karya ilmiah sesuai gaya sitasi yang digunakan.</p>
+
+<p>Keberadaan daftar pustaka membantu pembaca memeriksa asal informasi, memperluas wawasan, dan menelusuri penelitian yang menjadi dasar suatu tulisan.</p>
+
+<p>Dengan mencantumkan daftar pustaka secara benar, penulis menunjukkan tanggung jawab terhadap sumber pengetahuan yang digunakan.</p>
+</section>
+
+<!-- BAB V -->
+<section class="chapter" id="bab5">
+<div class="chapter-number">CHAPTER 05</div>
+<h2>Pencegahan Plagiarisme dan Membangun Integritas Akademik</h2>
+
+<p class="chapter-intro">Membangun budaya akademik yang jujur, bertanggung jawab, dan mampu menghadapi perkembangan teknologi secara bijaksana.</p>
+
+<h3>5.1 Pengertian Integritas Akademik</h3>
+<p>Integritas akademik merupakan prinsip moral yang menjadi dasar dalam pelaksanaan kegiatan pendidikan, penelitian, dan pengembangan ilmu pengetahuan.</p>
+
+<p>Integritas akademik mencakup kejujuran, kepercayaan, keadilan, rasa hormat, tanggung jawab, dan keberanian dalam mempertahankan nilai-nilai etika.</p>
+
+<p>Seorang mahasiswa yang memiliki integritas akademik tidak hanya berusaha memperoleh nilai yang tinggi, tetapi juga memastikan bahwa setiap tugas dan karya yang dihasilkan dapat dipertanggungjawabkan.</p>
+
+<h3>5.2 Peran Mahasiswa dalam Mencegah Plagiarisme</h3>
+<p>Mahasiswa memiliki tanggung jawab untuk menjaga kejujuran dalam setiap proses pembelajaran.</p>
+
+<p>Pencegahan plagiarisme dapat dimulai dari kebiasaan sederhana, seperti membaca referensi sebelum menulis, mencatat sumber informasi, menyusun gagasan sendiri, dan memeriksa kembali hasil pekerjaan.</p>
+
+<p>Mahasiswa juga perlu memahami bahwa proses belajar tidak hanya bertujuan menghasilkan tugas yang selesai, tetapi juga membangun kemampuan intelektual.</p>
+
+<p>Keberhasilan akademik yang sesungguhnya bukan hanya ditentukan oleh nilai, melainkan juga oleh kualitas pemikiran dan kejujuran dalam memperoleh hasil tersebut.</p>
+
+<h3>5.3 Peran Dosen dan Institusi Pendidikan</h3>
+<p>Dosen dan institusi pendidikan memiliki peran penting dalam membangun lingkungan akademik yang bebas dari plagiarisme.</p>
+
+<ol>
+<li>Memberikan edukasi mengenai etika penulisan ilmiah.</li>
+<li>Mengajarkan teknik kutipan dan parafrase.</li>
+<li>Menyediakan pedoman penulisan akademik.</li>
+<li>Melakukan pemeriksaan terhadap karya mahasiswa secara proporsional.</li>
+<li>Menetapkan aturan dan konsekuensi yang jelas.</li>
+<li>Mendorong budaya diskusi dan penelitian yang sehat.</li>
+</ol>
+
+<p>Pencegahan plagiarisme sebaiknya tidak hanya berorientasi pada pemberian sanksi, tetapi juga mengutamakan pendidikan dan pembentukan kesadaran.</p>
+
+<h3>5.4 Teknologi sebagai Alat Pencegahan Plagiarisme</h3>
+<p>Perkembangan teknologi telah menghadirkan berbagai perangkat yang dapat membantu proses pemeriksaan kemiripan tulisan.</p>
+
+<p>Salah satu perangkat yang dikenal dalam lingkungan akademik adalah Turnitin. Perangkat ini dapat membantu mengidentifikasi bagian tulisan yang memiliki kemiripan dengan berbagai sumber yang tersedia dalam basis datanya.</p>
+
+<p>Namun, hasil pemeriksaan kemiripan tidak dapat langsung dianggap sebagai bukti plagiarisme.</p>
+
+<p>Teks yang memiliki kemiripan bisa berasal dari kutipan yang sah, istilah umum, daftar pustaka, atau bagian lain yang memang memiliki kesamaan dengan sumber tertentu.</p>
+
+<p>Oleh karena itu, hasil pemeriksaan tetap membutuhkan penilaian manusia berdasarkan konteks, kualitas sitasi, dan aturan akademik.</p>
+
+<h3>5.5 Studi Kasus Sederhana Plagiarisme</h3>
+
+<div class="info-box">
+<strong>Studi Kasus: Penggunaan Artikel Internet dan AI</strong>
+
+<p class="mt-3">Seorang mahasiswa mendapatkan tugas membuat makalah mengenai perkembangan teknologi digital. Karena memiliki keterbatasan waktu, mahasiswa tersebut mengambil beberapa paragraf dari artikel internet dan memasukkannya ke dalam tugas tanpa mencantumkan sumber.</p>
+
+<p>Mahasiswa tersebut kemudian menggunakan AI untuk mengubah beberapa kata agar tulisannya terlihat berbeda dari artikel asli.</p>
+
+<p>Meskipun susunan kata telah diubah, tindakan tersebut tetap bermasalah karena gagasan dan informasi yang digunakan tidak diberikan pengakuan terhadap sumber aslinya.</p>
+
+<p><strong>Solusi:</strong> Membaca artikel tersebut, memahami informasi yang disampaikan, menyusun kembali gagasan menggunakan pemikiran sendiri, serta mencantumkan sumber referensi secara tepat.</p>
+</div>
+
+<p>Studi kasus ini menunjukkan bahwa perubahan kata atau penggunaan teknologi AI tidak otomatis menghilangkan unsur plagiarisme.</p>
+
+<h3>5.6 Membangun Budaya Kejujuran di Era Digital</h3>
+<p>Budaya kejujuran akademik perlu dibangun melalui kesadaran individu dan dukungan lingkungan pendidikan.</p>
+
+<p>Di era digital, setiap orang memiliki kesempatan untuk menghasilkan dan menyebarkan karya intelektual. Kesempatan tersebut harus diimbangi dengan tanggung jawab untuk menghormati hak dan pemikiran orang lain.</p>
+
+<p>Mahasiswa perlu memahami bahwa teknologi hanyalah alat bantu, sedangkan kejujuran, kreativitas, dan tanggung jawab tetap menjadi bagian dari karakter manusia.</p>
+
+<p>Dengan membangun budaya akademik yang sehat, pendidikan dapat menghasilkan generasi yang tidak hanya cakap menggunakan teknologi, tetapi juga memiliki integritas dan kemampuan berpikir mandiri.</p>
+
+<h3>5.7 Kesimpulan</h3>
+<p>Plagiarisme merupakan persoalan serius yang berkaitan dengan etika, kejujuran, dan tanggung jawab intelektual. Praktik tersebut dapat terjadi dalam berbagai bentuk, mulai dari menyalin tulisan secara langsung hingga menggunakan gagasan orang lain tanpa memberikan pengakuan yang semestinya.</p>
+
+<p>Perkembangan teknologi digital dan kecerdasan buatan telah memberikan kemudahan dalam memperoleh serta mengolah informasi. Namun, kemudahan tersebut harus diimbangi dengan kemampuan literasi digital dan pemahaman terhadap etika akademik.</p>
+
+<p>Pencegahan plagiarisme dapat dilakukan melalui penerapan teknik sitasi yang benar, kemampuan parafrase, penggunaan sumber terpercaya, serta pemanfaatan teknologi secara bertanggung jawab.</p>
+
+<p>Pada akhirnya, kejujuran akademik merupakan fondasi penting dalam membangun kualitas pendidikan dan perkembangan ilmu pengetahuan. Setiap individu harus memahami bahwa menghargai karya orang lain merupakan bagian dari menghargai ilmu pengetahuan itu sendiri.</p>
+
+<div class="quote-box">
+"Ilmu pengetahuan berkembang melalui gagasan, tetapi integritaslah yang menjaga kehormatannya."
+</div>
+</section>
+
+<!-- PENUTUP -->
+<section class="chapter" id="penutup">
+<div class="chapter-number">FINAL REFLECTION</div>
+<h2>Penutup</h2>
+
+<p>Buku ini diharapkan dapat memberikan pemahaman bahwa plagiarisme bukan sekadar persoalan teknis dalam penulisan, melainkan persoalan moral dan tanggung jawab dalam kehidupan akademik.</p>
+
+<p>Kemajuan teknologi seharusnya menjadi sarana untuk memperluas wawasan, meningkatkan kreativitas, dan mengembangkan kemampuan manusia. Bukan menjadi jalan pintas untuk mengambil hasil pemikiran orang lain.</p>
+
+<p>Sebagai mahasiswa dan bagian dari masyarakat digital, kita memiliki tanggung jawab untuk membangun budaya belajar yang jujur, kritis, kreatif, dan bertanggung jawab.</p>
+
+<div class="quote-box text-center">
+"Kejujuran adalah fondasi pengetahuan. Menghargai karya orang lain adalah bagian dari membangun peradaban ilmu."
+</div>
+</section>
+
+<!-- DAFTAR PUSTAKA -->
+<section class="chapter" id="daftar-pustaka">
+<div class="chapter-number">REFERENCES</div>
+<h2>Daftar Pustaka</h2>
+
+<p>Berikut merupakan referensi awal yang digunakan sebagai landasan pengembangan materi buku ini.</p>
+
+<ol>
+<li>American Psychological Association. (2020). <em>Publication Manual of the American Psychological Association</em> (7th ed.). American Psychological Association.</li>
+
+<li>Bretag, T. (Ed.). (2016). <em>Handbook of Academic Integrity.</em> Springer.</li>
+
+<li>Fishman, T. (Ed.). (2012). <em>The Fundamental Values of Academic Integrity</em> (2nd ed.). International Center for Academic Integrity.</li>
+
+<li>Republik Indonesia. (2014). <em>Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</em></li>
+
+<li>UNESCO. (2023). <em>Guidance for Generative AI in Education and Research.</em> UNESCO.</li>
+
+<li>International Center for Academic Integrity. <em>The Fundamental Values of Academic Integrity.</em></li>
+</ol>
+
+<div class="info-box mt-4">
+<strong>Catatan Akademik</strong>
+<p class="mb-0 mt-2">Referensi perlu diperiksa kembali berdasarkan edisi, data penerbitan, dan sumber aslinya. Setiap gagasan yang dirujuk dalam isi buku perlu dilengkapi sitasi sesuai gaya penulisan akademik yang digunakan.</p>
+</div>
+</section>
+
+<!-- AUTHOR PROFILE -->
+<section class="text-center py-5">
+<div class="chapter-number">ABOUT THE AUTHOR</div>
+<h2 class="mt-3">Tentang Penulis</h2>
+<div class="gold-line mx-auto"></div>
+<h4 class="author">Ali Badru Angga Supriyatna</h4>
+<p class="text-center">
+Mahasiswa Program Studi Bisnis Digital<br>
+ITB Vinus Bogor
+</p>
+<p class="text-center text-secondary">
+Mengembangkan wawasan mengenai literasi digital,
+teknologi informasi, dan pemanfaatan kecerdasan buatan
+dalam dunia pendidikan.
+</p>
+</section>
+
+</article>
+</div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="eyebrow mb-3">DIGITAL ACADEMIC BOOK</div>
+<div class="footer-name">ALI BADRU ANGGA SUPRIYATNA</div>
+<p class="small mt-2 mb-3">
+Program Studi Bisnis Digital · ITB Vinus Bogor
+</p>
+<hr style="border-color:#665b42;max-width:120px;margin:25px auto;">
+<small>
+© 2026 Ali Badru Angga Supriyatna. All Rights Reserved.
+<br>
+Plagiarisme — Antara Kejujuran Akademik, Etika Digital,
+dan Hak Kekayaan Intelektual.
+</small>
+</div>
+</footer>
+
+<button class="btn btn-gold back-top no-print"
+id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', () => {
+  backTop.style.display =
+    window.scrollY > 400 ? 'block' : 'none';
+});
+
+// Tutup menu navigasi mobile setelah link dipilih
+document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const menu = document.getElementById('menu');
+    if (menu.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
